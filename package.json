@@ -12,9 +12,9 @@
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Finance",
     "Other",
-    "Data Science"
+    "Data Science",
+    "Visualization"
   ],
   "keywords": [
     "gold",
