@@ -1,0 +1,98 @@
+{
+  "name": "vscode-gold-terminal",
+  "displayName": "Gold Terminal",
+  "description": "Professional gold price tracker. Stealth mode in status bar, detailed terminal dashboard with USD/oz and CNY/g.",
+  "version": "1.0.0",
+  "publisher": "mk965",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mk965/vscode-gold-terminal"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Finance",
+    "Other",
+    "Data Science"
+  ],
+  "keywords": [
+    "gold",
+    "price",
+    "tracker",
+    "finance",
+    "terminal"
+  ],
+  "icon": "assets/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "goldTerminal.openPanel",
+        "title": "Gold Terminal: Open Dashboard"
+      },
+      {
+        "command": "goldTerminal.refreshNow",
+        "title": "Gold Terminal: Refresh Now"
+      },
+      {
+        "command": "goldTerminal.toggleStealthMode",
+        "title": "Gold Terminal: Toggle Stealth Mode"
+      }
+    ],
+    "configuration": {
+      "title": "Gold Terminal",
+      "properties": {
+        "goldTerminal.stealthMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep status bar minimal and stealthy (default: true)"
+        },
+        "goldTerminal.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "maximum": 3600,
+          "description": "Auto-refresh interval in seconds"
+        },
+        "goldTerminal.goldApiUrl": {
+          "type": "string",
+          "default": "https://data-asg.goldprice.org/dbXRates/USD",
+          "description": "Primary Gold API URL (USD/oz)"
+        },
+        "goldTerminal.backupGoldApiUrl": {
+          "type": "string",
+          "default": "https://stooq.com/q/l/?s=xauusd&i=d",
+          "description": "Backup Gold API URL (CSV format)"
+        },
+        "goldTerminal.usdToRmbApiUrl": {
+          "type": "string",
+          "default": "https://api.exchangerate-api.com/v4/latest/USD",
+          "description": "Primary USD to CNY Exchange Rate API"
+        },
+        "goldTerminal.backupUsdToRmbApiUrl": {
+          "type": "string",
+          "default": "https://open.er-api.com/v6/latest/USD",
+          "description": "Backup USD to CNY Exchange Rate API"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "vscode:prepublish": "npm run lint",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.0.3",
+    "globals": "^17.4.0"
+  }
+}
